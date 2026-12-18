@@ -1,6 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Roll a Slime</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Roll a Slime</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: encabezado fijo, hero en dos columnas (texto + tirada de prueba), luego Cómo jugar, Slimes y Comunidad. */
@@ -175,6 +173,21 @@ table.data th { background: var(--fg); color: var(--bg); text-align: left; paddi
 table.data td { padding: 12px 16px; border-top: 2px solid var(--line); vertical-align: top; }
 table.data td:first-child { font-weight: 700; }
 .note { color: var(--muted); margin-top: 12px; font-size: .95rem; }
+.live-badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; border: 2px solid currentColor; color: var(--r-poco); background: color-mix(in srgb, var(--r-poco) 10%, var(--surface)); }
+.live-badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.flow.five { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.flow.five li { padding: 16px; }
+.flow.five li + li::before { left: -13px; }
+.auth { background: var(--surface); border: 2px solid var(--line); border-radius: 26px; padding: 24px; display: grid; gap: 14px; align-content: start; }
+.auth form { background: none; border: 0; border-radius: 0; padding: 0; }
+.auth #authIn { display: grid; gap: 14px; justify-items: start; }
+.row2 { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.hint { color: var(--muted); font-size: .9rem; }
+.who b { word-break: break-all; }
+.mine-item.pending { background: transparent; border: 2px dashed var(--line); }
+.mine-item small { font-size: .72rem; font-weight: 700; color: var(--muted); }
+.mine .ok-msg { font-weight: 600; min-height: 1.2em; color: var(--r-poco); }
+.mine .ok-msg.bad { color: #C0392B; }
 .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; list-style: none; padding: 0; }
 .why li { border-top: 3px solid var(--accent); padding-top: 14px; min-width: 0; }
 .why b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; margin-bottom: 4px; }
@@ -191,7 +204,7 @@ footer { margin-top: 80px; border-top: 2px solid var(--line); padding-top: 24px;
 @media (max-width: 860px) {
   .hero-grid, .community, .dex, .preview { grid-template-columns: 1fr; }
   .detail { position: static; }
-  .steps, .flow, .why { grid-template-columns: 1fr; }
+  .steps, .flow, .flow.five, .why { grid-template-columns: 1fr; }
   .flow li + li::before { content: "↓"; left: 50%; top: -17px; transform: translateX(-50%); }
 }
 @media (max-width: 640px) {
@@ -279,63 +292,73 @@ footer { margin-top: 80px; border-top: 2px solid var(--line); padding-top: 24px;
   </section>
 
   <section id="mi-coleccion">
-    <p class="eyebrow">Próximamente</p>
+    <p class="eyebrow">Tu cuenta</p>
     <div class="title-row">
       <h2>Mi colección</h2>
-      <span class="dev-badge">Función en desarrollo</span>
+      <span class="live-badge">Se guarda con Supabase</span>
     </div>
-    <p class="lead">Hoy los slimes de la tirada de prueba se pierden al recargar la página. Con esta función podrás crear una cuenta, guardar los slimes que consigas, elegir tu favorito y verlos cada vez que vuelvas.</p>
+    <p class="lead">Crea una cuenta con tu correo, guarda los slimes que te salgan en la tirada y encuéntralos cuando vuelvas, aunque recargues la página o cambies de dispositivo.</p>
 
-    <ol class="flow" aria-label="Recorrido del visitante">
-      <li><span class="k">Visita</span><b>Tira por slimes</b><span>Haz tiradas de prueba arriba y mira cuáles te salen.</span></li>
-      <li><span class="k">Acción</span><b>Crea tu cuenta y guarda</b><span>Con tu correo guardas tu colección y marcas un slime favorito.</span></li>
-      <li><span class="k">Resultado</span><b>Ve tu colección al volver</b><span>Al iniciar sesión aparecen tus slimes, incluso desde otro dispositivo.</span></li>
+    <ol class="flow five" aria-label="Recorrido del visitante">
+      <li><span class="k">1</span><b>Regístrate</b><span>Con tu correo y una contraseña.</span></li>
+      <li><span class="k">2</span><b>Entra</b><span>Tu sesión queda abierta en este navegador.</span></li>
+      <li><span class="k">3</span><b>Guarda</b><span>Haz tiradas y pulsa «Guardar mis slimes».</span></li>
+      <li><span class="k">4</span><b>Recarga y consulta</b><span>Tu colección sigue aquí después de recargar.</span></li>
+      <li><span class="k">5</span><b>Sal</b><span>Cierra sesión cuando termines.</span></li>
     </ol>
 
     <div class="preview">
-      <form class="mock" aria-label="Vista previa del registro, desactivado" onsubmit="return false">
-        <p class="mock-note">Vista previa: los campos están desactivados y no se envía ni se guarda nada.</p>
-        <label for="pvMail">Correo electrónico
-          <input id="pvMail" type="email" placeholder="tucorreo@ejemplo.com" disabled>
-        </label>
-        <label for="pvPass">Contraseña
-          <input id="pvPass" type="password" placeholder="La protegerá Supabase Auth" disabled>
-        </label>
-        <label for="pvUser">Usuario de Roblox (opcional)
-          <input id="pvUser" type="text" placeholder="Por ejemplo: SlimeFan123" disabled>
-        </label>
-        <label for="pvFav">Slime favorito (opcional)
-          <select id="pvFav" disabled></select>
-        </label>
-        <button class="btn" type="button" disabled>Crear cuenta · próximamente</button>
-      </form>
-      <div class="mine" aria-live="polite">
-        <h3>Así se vería tu colección</h3>
-        <p>Se llena con tu tirada de prueba. Por ahora no se guarda: al recargar la página se borra.</p>
+      <div class="auth" aria-live="polite">
+        <form id="authForm" novalidate>
+          <h3>Entra o crea tu cuenta</h3>
+          <label for="authMail">Correo electrónico
+            <input id="authMail" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+          </label>
+          <label for="authPass">Contraseña
+            <input id="authPass" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
+          </label>
+          <p class="err" id="authErr" role="alert"></p>
+          <div class="row2">
+            <button class="btn" type="submit" data-mode="in">Entrar</button>
+            <button class="btn ghost" type="submit" data-mode="up">Crear cuenta</button>
+          </div>
+          <p class="hint">Tu contraseña la guarda Supabase Auth, no esta página ni nuestra tabla.</p>
+        </form>
+        <div id="authIn" hidden>
+          <h3>¡Hola!</h3>
+          <p class="who">Sesión iniciada como <b id="authWho"></b></p>
+          <button class="btn ghost" id="logoutBtn" type="button">Cerrar sesión</button>
+        </div>
+      </div>
+      <div class="mine">
+        <h3 id="mineTitle">Tu colección de esta visita</h3>
+        <p id="mineNote">Entra a tu cuenta para guardarla. Si no, se borra al recargar.</p>
         <div class="mine-grid" id="mine"></div>
         <p class="count" id="mineCount"></p>
-        <a class="btn ghost" href="#inicio">Hacer una tirada</a>
+        <div class="row2">
+          <button class="btn" id="saveBtn" type="button" disabled>Entra para guardar</button>
+          <a class="btn ghost" href="#inicio">Hacer una tirada</a>
+        </div>
+        <p class="ok-msg" id="saveMsg" aria-live="polite"></p>
       </div>
     </div>
 
-    <h3 class="sub">Datos que pedirá la función</h3>
+    <h3 class="sub">Datos que guarda la función</h3>
     <div class="table-wrap">
       <table class="data">
         <thead><tr><th scope="col">Dato</th><th scope="col">¿Para qué?</th><th scope="col">¿Obligatorio?</th><th scope="col">¿Quién lo ve?</th></tr></thead>
         <tbody>
-          <tr><td>Correo electrónico</td><td data-l="¿Para qué?">Crear la cuenta e iniciar sesión</td><td data-l="¿Obligatorio?">Sí</td><td data-l="¿Quién lo ve?">La persona y el sistema</td></tr>
-          <tr><td>Slimes conseguidos</td><td data-l="¿Para qué?">Guardar la colección entre visitas</td><td data-l="¿Obligatorio?">Sí, se llena sola al tirar</td><td data-l="¿Quién lo ve?">Solo la persona</td></tr>
-          <tr><td>Slime favorito</td><td data-l="¿Para qué?">Destacarlo en su colección</td><td data-l="¿Obligatorio?">No</td><td data-l="¿Quién lo ve?">Solo la persona</td></tr>
-          <tr><td>Usuario de Roblox</td><td data-l="¿Para qué?">Saludarla por su nombre del juego</td><td data-l="¿Obligatorio?">No</td><td data-l="¿Quién lo ve?">Solo la persona</td></tr>
+          <tr><td>Correo electrónico</td><td data-l="¿Para qué?">Crear la cuenta e iniciar sesión (Supabase Auth)</td><td data-l="¿Obligatorio?">Sí</td><td data-l="¿Quién lo ve?">La persona y el sistema</td></tr>
+          <tr><td>Slimes conseguidos</td><td data-l="¿Para qué?">Guardar la colección entre visitas (tabla coleccion)</td><td data-l="¿Obligatorio?">Sí, al pulsar Guardar</td><td data-l="¿Quién lo ve?">Solo la persona</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">La contraseña no va en nuestra tabla: la guarda y protege Supabase Auth. No pedimos nombre real, edad ni teléfono.</p>
+    <p class="note">La contraseña no va en nuestra tabla: la guarda y protege Supabase Auth. Cada fila de la colección lleva el user_id de su dueño y las reglas RLS solo dejan ver y guardar las propias.</p>
 
     <ul class="why">
-      <li><b>¿Por qué?</b><span>Hoy la colección de prueba se pierde al recargar. Guardarla te deja seguir tu avance y ver qué slimes te faltan.</span></li>
-      <li><b>¿Qué datos?</b><span>Solo el correo para la cuenta y tu colección. El favorito y el usuario de Roblox son opcionales.</span></li>
-      <li><b>¿Para quién?</b><span>Tu colección solo la ves tú. El correo lo usa el sistema para que inicies sesión.</span></li>
+      <li><b>¿Por qué?</b><span>Antes la colección de prueba se perdía al recargar. Ahora la guardas y ves qué slimes te faltan.</span></li>
+      <li><b>¿Qué datos?</b><span>Solo tu correo, para la cuenta, y los slimes que guardes.</span></li>
+      <li><b>¿Para quién?</b><span>Solo para ti. Con RLS, otra cuenta no puede ver tu colección.</span></li>
     </ul>
   </section>
 
@@ -380,6 +403,7 @@ footer { margin-top: 80px; border-top: 2px solid var(--line); padding-top: 24px;
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function () {
   var RAR = {
@@ -402,6 +426,12 @@ footer { margin-top: 80px; border-top: 2px solid var(--line); padding-top: 24px;
     { id: 'galaxia', n: 'Galaxia', r: 'leg', c: '#4A33B8', f: 'stars', t: 'Lleva un cielo entero adentro. Muy pocos la tienen.' }
   ];
   var owned = {}, rolls = 0, bestIdx = -1, hist = [], selected = 'gotita', filter = 'all';
+
+  /* Supabase: URL del proyecto y clave publicable (anon). Nunca la clave secreta. */
+  var SUPABASE_URL = 'https://bnbtfpaoajpyrnhbdyhc.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_MeXFqro2Cp6qDAEB6tEzwg_woGSHBJT';
+  var sb = (SUPABASE_URL && SUPABASE_KEY && window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+  var user = null, saved = {};
 
   function $(id) { return document.getElementById(id); }
   function slimeSvg(s) {
@@ -460,29 +490,132 @@ footer { margin-top: 80px; border-top: 2px solid var(--line); padding-top: 24px;
     var list = SLIMES.filter(function (s) { return filter === 'all' || s.r === filter; });
     if (!list.some(function (s) { return s.id === selected; }) && list.length) selected = list[0].id;
     $('grid').innerHTML = list.map(function (s) {
-      var has = owned[s.id];
+      var has = owned[s.id] || saved[s.id];
       return '<button class="card' + (has ? '' : ' locked') + '" data-id="' + s.id + '" aria-pressed="' + (selected === s.id) + '">' +
         '<div class="slime">' + slimeSvg(s) + '</div><span class="nm">' + s.n + '</span>' + badge(s.r) +
         '<small>' + (has ? 'Conseguido' : 'Sin conseguir') + '</small></button>';
     }).join('');
-    var n = 0; for (var k in owned) n++;
-    $('owned').textContent = 'Conseguidos en tu prueba: ' + n + ' de ' + SLIMES.length;
+    var n = SLIMES.filter(function (x) { return owned[x.id] || saved[x.id]; }).length;
+    $('owned').textContent = (user ? 'Conseguidos en tu cuenta y esta visita: ' : 'Conseguidos en tu prueba: ') + n + ' de ' + SLIMES.length;
     var s = byId(selected);
     $('detail').innerHTML = '<div class="slime">' + slimeSvg(s) + '</div><h3 style="text-align:center">' + s.n + '</h3>' +
       '<div style="text-align:center">' + badge(s.r) + '</div><p style="color:var(--muted);text-align:center">' + s.t + '</p>' +
-      '<dl><dt>Rareza</dt><dd>' + RAR[s.r].n + '</dd><dt>Estado</dt><dd>' + (owned[s.id] ? 'Conseguido' : 'Sin conseguir') + '</dd></dl>';
+      '<dl><dt>Rareza</dt><dd>' + RAR[s.r].n + '</dd><dt>Estado</dt><dd>' + (saved[s.id] ? 'Guardado en tu cuenta' : owned[s.id] ? 'Conseguido' : 'Sin conseguir') + '</dd></dl>';
     renderMine();
   }
 
-  /* Mi colección: vista previa, no guarda nada */
-  function renderMine() {
-    var got = SLIMES.filter(function (s) { return owned[s.id]; });
-    $('mine').innerHTML = got.length ? got.map(function (s) {
-      return '<div class="mine-item"><div class="slime">' + slimeSvg(s) + '</div>' + s.n + '</div>';
-    }).join('') : '<p class="empty">Todavía no tienes slimes. Haz una tirada arriba.</p>';
-    $('mineCount').textContent = got.length + ' de ' + SLIMES.length + ' slimes en esta visita';
+  /* Mi colección: cuentas y guardado con Supabase */
+  var busy = false, welcome = '', mode = 'in';
+  function pendingIds() {
+    return SLIMES.filter(function (s) { return owned[s.id] && !saved[s.id]; }).map(function (s) { return s.id; });
   }
-  $('pvFav').innerHTML = '<option>Elige tu favorito</option>' + SLIMES.map(function (s) { return '<option>' + s.n + '</option>'; }).join('');
+  function renderMine() {
+    var got = SLIMES.filter(function (s) { return owned[s.id] || saved[s.id]; });
+    $('mine').innerHTML = got.length ? got.map(function (s) {
+      var pend = user && !saved[s.id];
+      return '<div class="mine-item' + (pend ? ' pending' : '') + '"><div class="slime">' + slimeSvg(s) + '</div>' + s.n +
+        (pend ? '<small>Sin guardar</small>' : '') + '</div>';
+    }).join('') : '<p class="empty">' + (user ? 'Tu colección está vacía. Haz una tirada y guárdala.' : 'Todavía no tienes slimes. Haz una tirada arriba.') + '</p>';
+    var nSaved = Object.keys(saved).length, nPend = pendingIds().length, sv = $('saveBtn');
+    if (!sb) {
+      $('mineTitle').textContent = 'Tu colección de esta visita';
+      $('mineNote').textContent = 'No se pudo conectar con Supabase, así que por ahora no se puede guardar.';
+      $('mineCount').textContent = got.length + ' de ' + SLIMES.length + ' slimes en esta visita';
+      sv.disabled = true; sv.textContent = 'Guardar no disponible';
+    } else if (!user) {
+      $('mineTitle').textContent = 'Tu colección de esta visita';
+      $('mineNote').textContent = 'Entra a tu cuenta para guardarla. Si no, se borra al recargar.';
+      $('mineCount').textContent = got.length + ' de ' + SLIMES.length + ' slimes en esta visita';
+      sv.disabled = true; sv.textContent = 'Entra para guardar';
+    } else {
+      $('mineTitle').textContent = 'Tu colección guardada';
+      $('mineNote').textContent = 'Los slimes guardados están en tu cuenta: recarga la página y siguen aquí.';
+      $('mineCount').textContent = nSaved + ' de ' + SLIMES.length + ' guardados' + (nPend ? ' · ' + nPend + ' sin guardar' : '');
+      sv.disabled = busy || !nPend;
+      sv.textContent = busy ? 'Guardando...' : nPend ? 'Guardar mis slimes (' + nPend + ')' : 'Todo guardado';
+    }
+  }
+  function msg(t, bad) { var m = $('saveMsg'); m.textContent = t || ''; m.className = 'ok-msg' + (bad ? ' bad' : ''); }
+  function nice(e) {
+    var t = (e && e.message) || String(e);
+    if (/invalid login credentials/i.test(t)) return 'Correo o contraseña incorrectos.';
+    if (/already (been )?registered/i.test(t)) return 'Ese correo ya tiene cuenta. Usa «Entrar».';
+    if (/at least 6/i.test(t)) return 'La contraseña debe tener al menos 6 caracteres.';
+    if (/email not confirmed/i.test(t)) return 'Falta confirmar el correo de esta cuenta.';
+    if (/unable to validate email|invalid.*email/i.test(t)) return 'Escribe un correo válido.';
+    if (/failed to fetch|network/i.test(t)) return 'No hay conexión con Supabase. Revisa tu internet.';
+    return t;
+  }
+  function loadSaved() {
+    if (!sb || !user) return Promise.resolve();
+    return sb.from('coleccion').select('slime').then(function (r) {
+      if (r.error) { msg('No se pudo leer tu colección: ' + nice(r.error), true); return; }
+      saved = {};
+      r.data.forEach(function (row) { if (byId(row.slime)) saved[row.slime] = true; });
+      renderDex();
+    });
+  }
+  function setUser(u) {
+    user = u; saved = {};
+    $('authForm').hidden = !!u; $('authIn').hidden = !u;
+    $('authWho').textContent = u ? u.email : '';
+    msg(welcome); welcome = '';
+    renderDex();
+    if (u) loadSaved();
+  }
+  if (sb) {
+    sb.auth.onAuthStateChange(function (event, session) {
+      var u = session ? session.user : null;
+      if (event !== 'INITIAL_SESSION' && (u ? u.id : null) === (user ? user.id : null)) return;
+      setTimeout(function () { setUser(u); }, 0);
+    });
+  }
+  $('authForm').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mode]'); if (b) mode = b.getAttribute('data-mode');
+  });
+  $('authForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (e.submitter && e.submitter.getAttribute('data-mode')) mode = e.submitter.getAttribute('data-mode');
+    var err = $('authErr'), mail = $('authMail').value.trim(), pass = $('authPass').value;
+    if (!sb) { err.textContent = 'No se pudo conectar con Supabase.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { err.textContent = 'Escribe un correo válido.'; $('authMail').focus(); return; }
+    if (pass.length < 6) { err.textContent = 'La contraseña debe tener al menos 6 caracteres.'; $('authPass').focus(); return; }
+    err.textContent = '';
+    var buttons = this.querySelectorAll('button');
+    buttons.forEach(function (b) { b.disabled = true; });
+    var signup = mode === 'up';
+    var p = signup ? sb.auth.signUp({ email: mail, password: pass }) : sb.auth.signInWithPassword({ email: mail, password: pass });
+    p.then(function (r) {
+      if (r.error) { err.textContent = nice(r.error); return; }
+      if (signup && !r.data.session) { err.textContent = 'Cuenta creada. Revisa tu correo para confirmarla y luego entra.'; return; }
+      $('authPass').value = '';
+      welcome = signup ? '¡Cuenta creada! Haz tiradas y guarda tus slimes.' : '';
+      if (welcome && user) { msg(welcome); welcome = ''; }
+    }).catch(function (x) { err.textContent = nice(x); })
+      .then(function () { buttons.forEach(function (b) { b.disabled = false; }); });
+  });
+  $('logoutBtn').addEventListener('click', function () {
+    if (!sb) return;
+    sb.auth.signOut().then(function () {
+      owned = {}; hist = []; $('history').innerHTML = '';
+      renderDex();
+    });
+  });
+  $('saveBtn').addEventListener('click', function () {
+    var ids = pendingIds();
+    if (!sb || !user || !ids.length || busy) return;
+    busy = true; msg(''); renderMine();
+    sb.from('coleccion')
+      .upsert(ids.map(function (id) { return { user_id: user.id, slime: id }; }), { onConflict: 'user_id,slime', ignoreDuplicates: true })
+      .then(function (r) {
+        busy = false;
+        if (r.error) { msg('No se pudo guardar: ' + nice(r.error), true); renderMine(); return; }
+        return loadSaved().then(function () {
+          msg('¡Listo! Guardaste ' + ids.length + (ids.length === 1 ? ' slime' : ' slimes') + '. Recarga la página y siguen aquí.');
+        });
+      })
+      .catch(function (x) { busy = false; msg('No se pudo guardar: ' + nice(x), true); renderMine(); });
+  });
   $('filters').addEventListener('click', function (e) {
     var b = e.target.closest('[data-f]'); if (!b) return;
     filter = b.getAttribute('data-f'); renderFilters(); renderDex();
